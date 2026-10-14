@@ -1,0 +1,146 @@
+[
+  {
+    "id": "CBC",
+    "nombre": "CBC",
+    "cuatrimestre": 0,
+    "correlativas": []
+  },
+  {
+    "id": "ALG1",
+    "nombre": "Álgebra I",
+    "cuatrimestre": 1,
+    "correlativas": ["CBC"]
+  },
+  {
+    "id": "IP",
+    "nombre": "Introducción a la Programación",
+    "cuatrimestre": 1,
+    "correlativas": ["CBC"]
+  },
+  {
+    "id": "ANA1",
+    "nombre": "Análisis I",
+    "cuatrimestre": 2,
+    "correlativas": ["CBC"]
+  },
+  {
+    "id": "AED",
+    "nombre": "Algoritmos y Estructuras de Datos",
+    "cuatrimestre": 2,
+    "correlativas": ["ALG1", "IP"]
+  },
+  {
+    "id": "TDA",
+    "nombre": "Técnicas de Diseño de Algoritmos",
+    "cuatrimestre": 3,
+    "correlativas": ["AED"]
+  },
+  {
+    "id": "SD",
+    "nombre": "Sistemas Digitales",
+    "cuatrimestre": 3,
+    "correlativas": ["AED"]
+  },
+  {
+    "id": "PAR",
+    "nombre": "Paradigmas de Programación",
+    "cuatrimestre": 3,
+    "correlativas": ["AED"]
+  },
+  {
+    "id": "LFAC",
+    "nombre": "Lenguajes Formales, Autómatas y Computabilidad",
+    "cuatrimestre": 4,
+    "correlativas": ["AED"]
+  },
+  {
+    "id": "AOC",
+    "nombre": "Arquitectura y Organización de Computadores",
+    "cuatrimestre": 4,
+    "correlativas": ["SD"]
+  },
+  {
+    "id": "IS",
+    "nombre": "Ingeniería de Software",
+    "cuatrimestre": 4,
+    "correlativas": ["PAR"]
+  },
+  {
+    "id": "ALC",
+    "nombre": "Álgebra Lineal Computacional",
+    "cuatrimestre": 5,
+    "correlativas": ["ALG1", "ANA1"]
+  },
+  {
+    "id": "CC",
+    "nombre": "Complejidad Computacional",
+    "cuatrimestre": 5,
+    "correlativas": ["TDA", "LFAC"]
+  },
+  {
+    "id": "SO",
+    "nombre": "Sistemas Operativos",
+    "cuatrimestre": 5,
+    "correlativas": ["AOC"]
+  },
+  {
+    "id": "EC",
+    "nombre": "Estadística Computacional",
+    "cuatrimestre": 6,
+    "correlativas": ["ANA1", "ALC"]
+  },
+  {
+    "id": "OPT1",
+    "nombre": "Optativas (80 horas)",
+    "cuatrimestre": 6,
+    "correlativas": []
+  },
+  {
+    "id": "ARI",
+    "nombre": "Almacenamiento y Recuperación de la Información",
+    "cuatrimestre": 6,
+    "correlativas": ["IS"]
+  },
+  {
+    "id": "REDES",
+    "nombre": "Redes de Comunicaciones y Cómputo Distribuido",
+    "cuatrimestre": 7,
+    "correlativas": ["TDA", "SO"]
+  },
+  {
+    "id": "OPT2",
+    "nombre": "Optativas (80 horas)",
+    "cuatrimestre": 7,
+    "correlativas": []
+  },
+  {
+    "id": "PCP",
+    "nombre": "Programación Concurrente y Paralela",
+    "cuatrimestre": 7,
+    "correlativas": ["SO", "IS"]
+  },
+  {
+    "id": "STS",
+    "nombre": "Seminario sobre Tecnología y Sociedad",
+    "cuatrimestre": 8,
+    "correlativas": []
+  },
+  {
+    "id": "PSE",
+    "nombre": "Práctica Social Educativa",
+    "cuatrimestre": 8,
+    "correlativas": []
+  },
+  {
+    "id": "OPT3",
+    "nombre": "Optativas (160 horas)",
+    "cuatrimestre": 8,
+    "correlativas": []
+  },
+  {
+    "id": "TESIS",
+    "nombre": "Trabajo Final - Tesis de Licenciatura",
+    "cuatrimestre": 8,
+    "correlativas": []
+  }
+]
