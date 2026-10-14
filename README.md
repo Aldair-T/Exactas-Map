@@ -10,16 +10,17 @@ Una aplicación web interactiva diseñada para visualizar y gestionar el plan de
 ## Stack Tecnológico
 - **Frontend:** React + TypeScript + Vite
 - **Estilos:** Tailwind CSS
-- **Estado:** Context API / Zustand
+- **Estado:** Context API
 - **Datos:** JSON estático puro
 
 ## Instalación y Desarrollo Local
 Para clonar y correr este proyecto localmente:
 
 1. Clona el repositorio
-
+    ```git clone https://github.com/Aldair-T/Exactas-Map.git
+    
 2. Instala las dependencias:
-    ```npm install```
+    ```npm install
 
 3. Inicia el servidor de desarrollo:
-    ```npm run dev```
+    ```npm run dev
