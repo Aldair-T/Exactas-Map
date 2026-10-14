@@ -18,11 +18,11 @@ const BADGE_ESTADO: Record<EstadoMateria, { texto: string; clases: string }> = {
     clases: 'bg-emerald-600 text-white',
   },
   Habilitada: {
-    texto: 'Habilitada',
+    texto: ' ',
     clases: 'bg-slate-300 text-slate-800',
   },
   Bloqueada: {
-    texto: 'Bloqueada',
+    texto: ' ',
     clases: 'bg-slate-900 text-slate-300',
   },
 };
@@ -43,7 +43,7 @@ export const MateriaNode: FC<NodeProps<MateriaNodeType>> = memo(({ data }) => {
   return (
     <div
       onClick={handleClick}
-      className={`relative w-56 rounded-xl border p-3.5 select-none transition-colors duration-150 ${estiloCard}`}
+      className={`relative w-45 h-auto min-h-full rounded-xl border p-3.5 select-none transition-colors duration-150 ${estiloCard}`}
     >
       {/* Conexión entrante: izquierda */}
       <Handle
@@ -61,17 +61,12 @@ export const MateriaNode: FC<NodeProps<MateriaNodeType>> = memo(({ data }) => {
         </span>
       </div>
 
-      <h3 className="mt-2 text-xs font-bold leading-snug line-clamp-2">
+      <h3 className="mt-2 text-xs font-bold leading-snug line-clamp-3">
         {materia.nombre}
       </h3>
 
-      <div className="mt-2.5 flex items-center justify-between border-t border-black/10 pt-2 text-[10px] opacity-80">
+      <div className="mt-2.5 flex items-center justify-between border-t border-black/10 pt-2 text-[11.8px] opacity-100">
         <span>Cuatr. {materia.cuatrimestre}</span>
-        <span>
-          {materia.correlativas.length > 0
-            ? `${materia.correlativas.length} correlat.`
-            : 'Inicial'}
-        </span>
       </div>
 
       {/* Conexión saliente: derecha */}

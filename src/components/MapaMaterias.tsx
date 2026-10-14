@@ -107,15 +107,15 @@ export const MapaMaterias: FC = () => {
         <div className="flex flex-wrap items-center gap-3 text-xs bg-slate-950/60 px-3 py-1.5 rounded-lg border border-slate-800">
           <div className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full bg-emerald-500" />
-            <span className="text-slate-200 font-medium">Aprobada (Verde)</span>
+            <span className="text-slate-200 font-medium">Aprobada</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full bg-slate-200" />
-            <span className="text-slate-200 font-medium">Habilitada (Gris claro)</span>
+            <span className="text-slate-200 font-medium">Habilitada</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full bg-slate-700 border border-slate-600" />
-            <span className="text-slate-400 font-medium">Bloqueada (Gris oscuro)</span>
+            <span className="text-slate-400 font-medium">Bloqueada</span>
           </div>
         </div>
       </header>
@@ -130,9 +130,6 @@ export const MapaMaterias: FC = () => {
           fitView
           minZoom={0.2}
           maxZoom={1.5}
-          defaultEdgeOptions={{
-            type: 'smoothstep',
-          }}
         >
           <Background color="#334155" variant={BackgroundVariant.Dots} gap={20} size={1} />
           <Controls className="bg-slate-800 border-slate-700 text-slate-200 fill-slate-200" />

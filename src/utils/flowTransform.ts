@@ -2,8 +2,8 @@ import { Edge, MarkerType } from '@xyflow/react';
 import { Materia, EstadoMateria } from '../types/materia';
 import { MateriaNodeType } from '../types/flow';
 
-const ANCHO_COLUMNA_X = 250; // Exactamente cuatrimestre * 250
-const ESPACIADO_FILA_Y = 130;
+const ANCHO_COLUMNA_X = 280; // Exactamente cuatrimestre * 250
+const ESPACIADO_FILA_Y = 160;
 const OFFSET_INICIAL_Y = 50;
 
 /**
@@ -57,7 +57,7 @@ export const generarEdgesCorrelativas = (
         id: `e-${correlativaId}->${materia.id}`,
         source: correlativaId,
         target: materia.id,
-        type: 'smoothstep', // Flechas curvas/suaves
+        type: 'default', // Flechas curvas/suaves
         animated: correlativaAprobada && !materiasAprobadas.includes(materia.id),
         style: {
           stroke: correlativaAprobada ? '#10b981' : '#64748b',
