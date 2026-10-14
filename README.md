@@ -17,10 +17,13 @@ Una aplicación web interactiva diseñada para visualizar y gestionar el plan de
 Para clonar y correr este proyecto localmente:
 
 1. Clona el repositorio
-    ```git clone https://github.com/Aldair-T/Exactas-Map.git
+    ```bash
+    git clone https://github.com/Aldair-T/Exactas-Map.git
     
 2. Instala las dependencias:
-    ```npm install
+    ```bash
+    npm install
 
 3. Inicia el servidor de desarrollo:
-    ```npm run dev
+    ```bash
+    npm run dev
