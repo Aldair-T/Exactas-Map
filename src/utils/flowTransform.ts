@@ -3,7 +3,7 @@ import { Materia, EstadoMateria } from '../types/materia';
 import { MateriaNodeType } from '../types/flow';
 
 const ANCHO_COLUMNA_X = 280; // Exactamente cuatrimestre * 250
-const ESPACIADO_FILA_Y = 160;
+const ESPACIADO_FILA_Y = 180;
 const OFFSET_INICIAL_Y = 50;
 
 /**
@@ -52,22 +52,24 @@ export const generarEdgesCorrelativas = (
   for (const materia of materias) {
     for (const correlativaId of materia.correlativas) {
       const correlativaAprobada = materiasAprobadas.includes(correlativaId);
+      const esAnimada = correlativaAprobada && !materiasAprobadas.includes(materia.id);
+      const colorFlecha = esAnimada ? '#f3ecec' : correlativaAprobada ? '#10b981' : '#64748b';
 
       edges.push({
         id: `e-${correlativaId}->${materia.id}`,
         source: correlativaId,
         target: materia.id,
         type: 'default', // Flechas curvas/suaves
-        animated: correlativaAprobada && !materiasAprobadas.includes(materia.id),
+        animated: esAnimada,
         style: {
-          stroke: correlativaAprobada ? '#10b981' : '#64748b',
+          stroke: colorFlecha,
           strokeWidth: 2,
         },
         markerEnd: {
           type: MarkerType.ArrowClosed,
           width: 16,
           height: 16,
-          color: correlativaAprobada ? '#10b981' : '#64748b',
+          color: colorFlecha,
         },
       });
     }

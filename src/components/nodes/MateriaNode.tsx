@@ -9,7 +9,7 @@ const ESTILOS_ESTADO: Record<EstadoMateria, string> = {
   // Habilitada: Gris claro
   Habilitada: 'bg-slate-100 border-slate-300 text-slate-800 shadow-sm hover:bg-slate-200 cursor-pointer',
   // Bloqueada: Gris oscuro
-  Bloqueada: 'bg-slate-700 border-slate-800 text-slate-300 cursor-not-allowed opacity-80',
+  Bloqueada: 'bg-slate-900 border-slate-800 text-white cursor-not-allowed opacity-100',
 };
 
 const BADGE_ESTADO: Record<EstadoMateria, { texto: string; clases: string }> = {
@@ -56,12 +56,14 @@ export const MateriaNode: FC<NodeProps<MateriaNodeType>> = memo(({ data }) => {
         <span className="rounded bg-black/10 px-1.5 py-0.5 font-mono">
           #{materia.id}
         </span>
-        <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${badge.clases}`}>
-          {badge.texto}
-        </span>
+        {data.estado === 'Aprobada' && (
+          <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${badge.clases}`}>
+            {badge.texto}
+          </span>
+        )}
       </div>
 
-      <h3 className="mt-2 text-xs font-bold leading-snug line-clamp-3">
+      <h3 className="mt-2 text-base font-bold leading-snug line-clamp-3">
         {materia.nombre}
       </h3>
 

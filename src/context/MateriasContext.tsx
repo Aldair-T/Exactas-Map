@@ -7,9 +7,11 @@ import {
   ReactNode,
   FC,
 } from 'react';
-import materiasData from '../data/materias.json';
-import { Materia, EstadoMateria } from '../types/materia';
+import materiasDataRaw from '../data/materias.json';
+import { Materia, EstadoMateria, MateriasPorCarrera } from '../types/materia';
 import { calcularEstadoMateria, obtenerDependientesEnCascada } from '../utils/correlativas';
+
+export const materiasPorCarrera: MateriasPorCarrera = materiasDataRaw as MateriasPorCarrera;
 
 interface MateriasContextType {
   materiasAprobadas: string[];
@@ -18,7 +20,9 @@ interface MateriasContextType {
 }
 
 const STORAGE_KEY = 'mapa_correlativas_aprobadas';
-const todasLasMaterias: Materia[] = materiasData;
+// Todas las materias de todas las carreras para cálculo de dependientes o búsquedas por ID
+const todasLasMaterias: Materia[] = Object.values(materiasPorCarrera).flat();
+
 
 const MateriasContext = createContext<MateriasContextType | undefined>(undefined);
 

@@ -6,3 +6,8 @@ export interface Materia {
 }
 
 export type EstadoMateria = 'Aprobada' | 'Habilitada' | 'Bloqueada';
+
+export type CarreraId = 'computacion' | 'datos' | string;
+
+export type MateriasPorCarrera = Record<string, Materia[]>;
+
