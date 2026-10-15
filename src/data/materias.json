@@ -40,10 +40,10 @@
       "id": "SD",
       "nombre": "Sistemas Digitales",
       "cuatrimestre": 3,
-      "correlativas": ["AED"]
+      "correlativas": ["IP"]
     },
     {
-      "id": "PAR",
+      "id": "PLP",
       "nombre": "Paradigmas de Programación",
       "cuatrimestre": 3,
       "correlativas": ["AED"]
@@ -64,13 +64,13 @@
       "id": "IS",
       "nombre": "Ingeniería de Software",
       "cuatrimestre": 4,
-      "correlativas": ["PAR"]
+      "correlativas": ["PLP"]
     },
     {
       "id": "ALC",
       "nombre": "Álgebra Lineal Computacional",
       "cuatrimestre": 5,
-      "correlativas": ["ALG1", "ANA1"]
+      "correlativas": ["AED"]
     },
     {
       "id": "CC",
@@ -106,7 +106,7 @@
       "id": "REDES",
       "nombre": "Redes de Comunicaciones y Cómputo Distribuido",
       "cuatrimestre": 7,
-      "correlativas": ["TDA", "SO"]
+      "correlativas": ["EC", "TDA", "SO"]
     },
     {
       "id": "OPT2",
@@ -116,9 +116,9 @@
     },
     {
       "id": "PCP",
-      "nombre": "Programación Concurrente y Paralela",
+      "nombre": "Programación Concurrente y PLPalela",
       "cuatrimestre": 7,
-      "correlativas": ["SO", "IS"]
+      "correlativas": ["SO", "PLP"]
     },
     {
       "id": "STS",
@@ -147,76 +147,94 @@
   ],
   "datos": [
     {
-      "id": "CBC_DATOS",
+      "id": "CBC",
       "nombre": "CBC",
       "cuatrimestre": 0,
       "correlativas": []
     },
     {
-      "id": "ALG1_DATOS",
+      "id": "ALG1",
       "nombre": "Álgebra I",
       "cuatrimestre": 1,
-      "correlativas": ["CBC_DATOS"]
+      "correlativas": ["CBC"]
     },
     {
-      "id": "IP_DATOS",
-      "nombre": "Introducción a la Programación",
+      "id": "ALGO1",
+      "nombre": "Algoritmos y Estructuras de Datos I",
       "cuatrimestre": 1,
-      "correlativas": ["CBC_DATOS"]
+      "correlativas": ["CBC"]
     },
     {
-      "id": "ANA1_DATOS",
+      "id": "ALGO2",
+      "nombre": "Algoritmos y Estructuras de Datos II",
+      "cuatrimestre": 2,
+      "correlativas": ["ALG1", "ALGO1"]
+    },
+    {
+      "id": "ANA1",
       "nombre": "Análisis I",
       "cuatrimestre": 2,
-      "correlativas": ["CBC_DATOS"]
+      "correlativas": ["CBC"]
     },
     {
-      "id": "AED_DATOS",
-      "nombre": "Algoritmos y Estructuras de Datos",
-      "cuatrimestre": 2,
-      "correlativas": ["ALG1_DATOS", "IP_DATOS"]
-    },
-    {
-      "id": "ALC_DATOS",
+      "id": "ALC",
       "nombre": "Álgebra Lineal Computacional",
       "cuatrimestre": 3,
-      "correlativas": ["ALG1_DATOS", "ANA1_DATOS"]
+      "correlativas": ["ALG1", "ALGO2"]
     },
     {
-      "id": "ANA2_DATOS",
+      "id": "LABD",
+      "nombre": "Laboratorio de Datos",
+      "cuatrimestre": 3,
+      "correlativas": ["ALGO1"]
+    },
+    {
+      "id": "ANA2",
       "nombre": "Análisis II",
       "cuatrimestre": 3,
-      "correlativas": ["ANA1_DATOS"]
+      "correlativas": ["ANA1"]
     },
     {
-      "id": "TDA_DATOS",
-      "nombre": "Técnicas de Diseño de Algoritmos",
+      "id": "EICN",
+      "nombre": "Electiva de Introducción a las Ciencias Naturales",
       "cuatrimestre": 4,
-      "correlativas": ["AED_DATOS"]
+      "correlativas": ["CBC"]
     },
     {
-      "id": "PROBA_DATOS",
+      "id": "ANAA",
+      "nombre": "Análisis Avanzado",
+      "cuatrimestre": 4,
+      "correlativas": ["ALG1", "ANA2"]
+    },
+    {
+      "id": "ALGO3",
+      "nombre": "Algoritmos y Estructuras de Datos III",
+      "cuatrimestre": 5,
+      "correlativas": ["ALGO2"]
+    },
+    {
+      "id": "PROB",
       "nombre": "Probabilidad",
-      "cuatrimestre": 4,
-      "correlativas": ["ANA2_DATOS"]
-    },
-    {
-      "id": "ESTAD_DATOS",
-      "nombre": "Estadística",
       "cuatrimestre": 5,
-      "correlativas": ["ALC_DATOS", "PROBA_DATOS"]
+      "correlativas": ["ANAA"]
     },
     {
-      "id": "LABO_DATOS",
-      "nombre": "Laboratorio de Datos",
-      "cuatrimestre": 5,
-      "correlativas": ["AED_DATOS"]
-    },
-    {
-      "id": "AA_DATOS",
-      "nombre": "Aprendizaje Automático",
+      "id": "IMC",
+      "nombre": "Intr. al Modelado Continuo",
       "cuatrimestre": 6,
-      "correlativas": ["TDA_DATOS", "ESTAD_DATOS"]
+      "correlativas": ["ALC", "ANAA"]
+    },
+    {
+      "id": "IIOO",
+      "nombre": "Intr. a la Investigación Operativa y Optimización",
+      "cuatrimestre": 6,
+      "correlativas": ["ALC", "ANA2", "ALGO3"]
+    },
+    {
+      "id": "IECD",
+      "nombre": "Intr. a la Estadística y Ciencia de Datos",
+      "cuatrimestre": 6,
+      "correlativas": ["ALC", "LABD", "PROB"]
     }
   ]
 }
