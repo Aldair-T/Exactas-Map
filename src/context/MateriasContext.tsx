@@ -4,9 +4,13 @@ import {
   useEffect,
   useState,
   useCallback,
+  useRef,
   ReactNode,
   FC,
 } from 'react';
+import { onAuthStateChanged, User } from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { auth, db } from '../config/firebase';
 import materiasDataRaw from '../data/materias.json';
 import { Materia, EstadoMateria, MateriasPorCarrera } from '../types/materia';
 import { calcularEstadoMateria, obtenerDependientesEnCascada } from '../utils/correlativas';
@@ -31,6 +35,9 @@ interface MateriasProviderProps {
 }
 
 export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
+  const [usuario, setUsuario] = useState<User | null>(null);
+  const usuarioRef = useRef<User | null>(null);
+
   const [materiasAprobadas, setMateriasAprobadas] = useState<string[]>(() => {
     try {
       const guardadas = localStorage.getItem(STORAGE_KEY);
@@ -46,6 +53,36 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
     return [];
   });
 
+  // Mantener referencia actualizada del usuario para callbacks asíncronos
+  useEffect(() => {
+    usuarioRef.current = usuario;
+  }, [usuario]);
+
+  // Escuchar cambios de autenticación y cargar datos de Firestore si existe usuario logueado
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      setUsuario(currentUser);
+
+      if (currentUser) {
+        try {
+          const userDocRef = doc(db, 'usuarios', currentUser.uid);
+          const docSnap = await getDoc(userDocRef);
+
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (Array.isArray(data?.materiasAprobadas)) {
+              setMateriasAprobadas(data.materiasAprobadas);
+            }
+          }
+        } catch (error) {
+          console.error('Error al obtener materias desde Firestore:', error);
+        }
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
   // Sincronización con LocalStorage ante cambios en materiasAprobadas
   useEffect(() => {
     try {
@@ -57,13 +94,14 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
 
   const toggleAprobada = useCallback((id: string) => {
     setMateriasAprobadas((prev) => {
+      let nuevoArray: string[];
       const estaAprobada = prev.includes(id);
 
       if (estaAprobada) {
         // Al desaprobar una materia, se aplica efecto cascada:
         // Se desaprueba esta materia y cualquier materia avanzada que dependa de ella.
         const dependientes = obtenerDependientesEnCascada(id, todasLasMaterias);
-        return prev.filter((materiaId) => materiaId !== id && !dependientes.has(materiaId));
+        nuevoArray = prev.filter((materiaId) => materiaId !== id && !dependientes.has(materiaId));
       } else {
         // Para aprobar, verificamos que sus correlativas estén cumplidas
         const materia = todasLasMaterias.find((m) => m.id === id);
@@ -75,8 +113,20 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
           return prev;
         }
 
-        return [...prev, id];
+        nuevoArray = [...prev, id];
       }
+
+      // Si hay usuario logueado, sincronizar con Firestore
+      const currentUser = usuarioRef.current;
+      if (currentUser) {
+        setDoc(doc(db, 'usuarios', currentUser.uid), { materiasAprobadas: nuevoArray }).catch(
+          (error) => {
+            console.error('Error al guardar materias en Firestore:', error);
+          }
+        );
+      }
+
+      return nuevoArray;
     });
   }, []);
 
