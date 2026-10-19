@@ -9,6 +9,7 @@ import {
 import { auth } from './config/firebase';
 import { MateriasProvider, materiasPorCarrera } from './context/MateriasContext';
 import { MapaMaterias } from './components/MapaMaterias';
+import { WidgetProgreso } from './components/WidgetProgreso';
 
 const carrerasNombres: Record<string, string> = {
   computacion: 'Licenciatura en Ciencias de la Computación',
@@ -150,6 +151,8 @@ export const App: FC = () => {
         {/* Mapa interactivo con la carrera activa */}
         <main className="flex-1 w-full h-full relative">
           <MapaMaterias key={carreraActiva} materias={materiasCarreraActiva} />
+          {/* Widget de progreso flotante abajo a la derecha */}
+          <WidgetProgreso materias={materiasCarreraActiva} />
         </main>
       </div>
     </MateriasProvider>
