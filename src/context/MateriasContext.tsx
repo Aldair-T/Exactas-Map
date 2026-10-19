@@ -23,7 +23,7 @@ interface MateriasContextType {
   getEstadoMateria: (materia: Materia) => EstadoMateria;
 }
 
-const STORAGE_KEY = 'mapa_correlativas_aprobadas';
+const STORAGE_KEY = 'progresoInvitado';
 // Todas las materias de todas las carreras para cálculo de dependientes o búsquedas por ID
 const todasLasMaterias: Materia[] = Object.values(materiasPorCarrera).flat();
 
@@ -58,7 +58,7 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
     usuarioRef.current = usuario;
   }, [usuario]);
 
-  // Escuchar cambios de autenticación y cargar datos de Firestore si existe usuario logueado
+  // Escuchar cambios de autenticación y sincronizar con Firestore o LocalStorage
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUsuario(currentUser);
@@ -78,7 +78,19 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
           console.error('Error al obtener materias desde Firestore:', error);
         }
       } else {
-        // Si no hay usuario logueado, limpiar materiasAprobadas
+        // Modo Invitado: recuperar progreso del LocalStorage
+        try {
+          const guardadas = localStorage.getItem('progresoInvitado');
+          if (guardadas) {
+            const parsed = JSON.parse(guardadas);
+            if (Array.isArray(parsed) && parsed.every((id) => typeof id === 'string')) {
+              setMateriasAprobadas(parsed);
+              return;
+            }
+          }
+        } catch (error) {
+          console.error('Error al leer progresoInvitado de localStorage:', error);
+        }
         setMateriasAprobadas([]);
       }
     });
@@ -86,14 +98,16 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
     return () => unsubscribe();
   }, []);
 
-  // Sincronización con LocalStorage ante cambios en materiasAprobadas
+  // Sincronización con LocalStorage ante cambios en materiasAprobadas cuando es invitado
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(materiasAprobadas));
-    } catch (error) {
-      console.error('Error al persistir en localStorage:', error);
+    if (!usuario) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(materiasAprobadas));
+      } catch (error) {
+        console.error('Error al persistir en localStorage:', error);
+      }
     }
-  }, [materiasAprobadas]);
+  }, [materiasAprobadas, usuario]);
 
   const toggleAprobada = useCallback((id: string) => {
     setMateriasAprobadas((prev) => {
@@ -119,7 +133,7 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
         nuevoArray = [...prev, id];
       }
 
-      // Si hay usuario logueado, sincronizar con Firestore
+      // Si hay usuario logueado, sincronizar con Firestore. Si es null, guardar en LocalStorage (Modo Invitado)
       const currentUser = usuarioRef.current;
       if (currentUser) {
         setDoc(doc(db, 'usuarios', currentUser.uid), { materiasAprobadas: nuevoArray }).catch(
@@ -127,6 +141,12 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
             console.error('Error al guardar materias en Firestore:', error);
           }
         );
+      } else {
+        try {
+          localStorage.setItem('progresoInvitado', JSON.stringify(nuevoArray));
+        } catch (error) {
+          console.error('Error al guardar progresoInvitado en localStorage:', error);
+        }
       }
 
       return nuevoArray;
