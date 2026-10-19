@@ -8,6 +8,7 @@ build/
 # Instrucciones al agente
 AGENTS.md
 SYSTEM.md
+BITACORA_FUTURO.md
 
 # Archivos de entorno
 .env
