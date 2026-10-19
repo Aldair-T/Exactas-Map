@@ -77,6 +77,9 @@ export const MateriasProvider: FC<MateriasProviderProps> = ({ children }) => {
         } catch (error) {
           console.error('Error al obtener materias desde Firestore:', error);
         }
+      } else {
+        // Si no hay usuario logueado, limpiar materiasAprobadas
+        setMateriasAprobadas([]);
       }
     });
 

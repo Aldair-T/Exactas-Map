@@ -3,12 +3,12 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAkXGKGYmodBrq5JU0k28lKwf7YdRabFeU",
-  authDomain: "exactas-map.firebaseapp.com",
-  projectId: "exactas-map",
-  storageBucket: "exactas-map.firebasestorage.app",
-  messagingSenderId: "197564922449",
-  appId: "1:197564922449:web:e506899cfbdfde8d4a1670"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 const app = initializeApp(firebaseConfig);

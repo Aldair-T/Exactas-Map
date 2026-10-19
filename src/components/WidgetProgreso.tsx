@@ -28,7 +28,7 @@ export const WidgetProgreso: FC<WidgetProgresoProps> = ({ materias }) => {
         aria-label="Abrir progreso de carrera"
         className={`md:hidden ${
           isOpen ? 'hidden' : 'flex'
-        } items-center justify-center w-14 h-14 rounded-full bg-zinc-900 border-2 border-emerald-500 text-emerald-400 font-bold text-sm shadow-xl shadow-black/50 hover:bg-zinc-800 transition-all cursor-pointer`}
+        } items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border-2 border-emerald-500 text-emerald-400 font-bold text-sm shadow-xl shadow-black/50 hover:bg-zinc-800 transition-all cursor-pointer`}
       >
         {porcentaje}%
       </button>
@@ -37,7 +37,7 @@ export const WidgetProgreso: FC<WidgetProgresoProps> = ({ materias }) => {
       <div
         className={`${
           isOpen ? 'flex' : 'hidden'
-        } md:flex flex-col bg-zinc-900/95 backdrop-blur-sm border border-zinc-800 rounded-xl p-4 text-zinc-100 shadow-2xl w-72 transition-all`}
+        } md:flex flex-col bg-white/10 backdrop-blur-sm border border-zinc-800 rounded-xl p-4 text-zinc-100 shadow-2xl w-72 transition-all`}
       >
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm font-semibold text-zinc-200">Progreso de Carrera</span>
